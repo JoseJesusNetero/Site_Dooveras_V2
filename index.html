@@ -22,26 +22,23 @@
             --verde-esmeralda: #0d5c52;
             --verde-escuro: #073b34;
             --verde-suave: #1f8a70;
-            --dourado-suave: #b8945a;
+            --dourado-suave: #c5a059;
             --marrom-elegante: #5c4033;
-            --marrom-suave: #8c6d53;
             --azul-elegante: #1e3a5f;
-            --azul-medio: #2d5f8b;
-            --texto-corpo: #384d47;
-            --texto-suave: #6a7c78;
+            --texto-corpo: #2c3e38;
+            --texto-suave: #556863;
 
-            --fundo-pagina: #041814;
-            --borda-suave: rgba(184, 148, 90, 0.25);
-            --borda-media: rgba(184, 148, 90, 0.45);
-            --sombra-elegante: 0 4px 22px rgba(13, 92, 82, 0.08);
-            --sombra-forte: 0 12px 35px rgba(4, 24, 20, 0.16);
+            --fundo-pagina: #031410;
+            --borda-suave: rgba(197, 160, 89, 0.3);
+            --borda-media: rgba(197, 160, 89, 0.55);
+            --sombra-elegante: 0 4px 24px rgba(13, 92, 82, 0.12);
+            --sombra-forte: 0 14px 40px rgba(3, 20, 16, 0.35);
 
-            --fs-logo:      clamp(2.6rem, 7vw, 4.4rem);
-            --fs-headline:  clamp(1.3rem, 3.2vw, 1.95rem);
-            --fs-titulo:    clamp(1.15rem, 2.6vw, 1.45rem);
-            --fs-subtitulo: clamp(1.08rem, 2.3vw, 1.28rem);
-            --fs-corpo:     clamp(1rem, 2vw, 1.12rem);
-            --fs-pequeno:   clamp(0.84rem, 1.7vw, 0.94rem);
+            --fs-logo:      clamp(2.4rem, 6.5vw, 4.2rem);
+            --fs-headline:  clamp(1.25rem, 2.8vw, 1.85rem);
+            --fs-titulo:    clamp(1.1rem, 2.3vw, 1.38rem);
+            --fs-corpo:     clamp(0.98rem, 1.8vw, 1.1rem);
+            --fs-pequeno:   clamp(0.82rem, 1.5vw, 0.92rem);
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -50,7 +47,7 @@
         body {
             font-family: var(--fonte-corpo);
             font-size: var(--fs-corpo);
-            line-height: 1.7;
+            line-height: 1.65;
             color: var(--texto-corpo);
             background-color: var(--fundo-pagina);
             margin: 0;
@@ -59,30 +56,28 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Opacidade elegante aplicada em todas as fotos para integração orgânica */
+        /* Imagens gerais com opacidade elegante e viva */
         img {
-            opacity: 0.91;
-            transition: opacity 0.4s ease, transform 0.4s ease;
+            opacity: 0.96;
+            transition: opacity 0.3s ease;
         }
-        img:hover {
-            opacity: 0.98;
-        }
+        img:hover { opacity: 1; }
 
         /* ============================================================
-           MOLDURA BOTÂNICA PERMANENTE (SEM CORTAR OU DISTORCER)
+           MOLDURAS BOTÂNICAS FIXAS NAS 4 MARGENS
            ============================================================ */
         .moldura-fixa-topo,
         .moldura-fixa-base {
             position: fixed;
             left: 0;
             width: 100%;
-            height: 44px;
+            height: 38px;
             background-image: url('borda-topo.jpg');
             background-repeat: repeat-x;
             background-size: auto 100%;
             z-index: 9000;
             pointer-events: none;
-            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
         }
         .moldura-fixa-topo { top: 0; background-position: top center; }
         .moldura-fixa-base { bottom: 0; background-position: bottom center; }
@@ -92,51 +87,49 @@
             position: fixed;
             top: 0;
             height: 100vh;
-            width: 44px;
+            width: 38px;
             background-image: url('borda-lateral.jpg');
             background-repeat: repeat-y;
             background-size: 100% auto;
             z-index: 8999;
             pointer-events: none;
-            box-shadow: 0 0 18px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 0 12px rgba(0, 0, 0, 0.4);
         }
         .moldura-fixa-esquerda { left: 0; background-position: left center; }
         .moldura-fixa-direita { right: 0; background-position: right center; }
 
-        /* Container principal perfeitamente encaixado dentro da moldura */
+        /* PALCO CENTRAL */
         .palco-conteudo {
-            max-width: 1120px;
-            margin: 44px auto;
-            padding: 36px 56px;
+            max-width: 1060px;
+            margin: 38px auto;
+            padding: 28px 42px;
             background-color: #fafbfa;
-            min-height: calc(100vh - 88px);
+            min-height: calc(100vh - 76px);
             position: relative;
             z-index: 1;
-            box-shadow: 0 0 50px rgba(0, 0, 0, 0.75);
+            box-shadow: 0 0 45px rgba(0, 0, 0, 0.7);
         }
 
         /* ============================================================
-           CABEÇALHO EDITORIAL (MOÇA DE BRANCO + DEGRADÊ MARROM + MOÇA CABELO)
+           CABEÇALHO EDITORIAL (MOÇA DE BRANCO + DEGRADÊ + MOÇA CABELOS)
            ============================================================ */
         header {
             position: relative;
             border: 1px solid var(--borda-media);
-            border-radius: 18px;
+            border-radius: 16px;
             overflow: hidden;
             box-shadow: var(--sombra-forte);
-            margin-bottom: 42px;
-            /* Transição elegante do claro/creme à esquerda para marrom sofisticado à direita */
-            background: linear-gradient(95deg, #ffffff 0%, #f7f3ef 36%, #9e7b62 72%, #4a3123 100%);
+            margin-bottom: 32px;
+            background: linear-gradient(95deg, #ffffff 0%, #f6f1ec 35%, #9e7b62 70%, #4a3123 100%);
         }
 
         .hero-editorial {
             display: grid;
-            grid-template-columns: 1.15fr 1.3fr 1fr;
+            grid-template-columns: 1.1fr 1.3fr 1fr;
             align-items: stretch;
-            min-height: 410px;
+            min-height: 380px;
         }
 
-        /* Lado Esquerdo: Imagem 1.jpg (Moça de branco) preenchendo a largura esquerda */
         .hero-lado-esquerdo {
             position: relative;
             overflow: hidden;
@@ -152,25 +145,24 @@
             -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,1) 78%, rgba(0,0,0,0) 100%);
         }
 
-        /* Centro: Marca D'oovera + Contatos simplistas e elegantes da moça de branco */
         .hero-centro {
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 34px 20px;
+            padding: 28px 16px;
             position: relative;
             z-index: 2;
         }
 
         .selo-topo {
-            font-size: 0.76rem;
-            font-weight: 500;
-            letter-spacing: 0.2em;
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
             text-transform: uppercase;
             color: var(--verde-esmeralda);
-            margin-bottom: 14px;
+            margin-bottom: 10px;
         }
 
         header h1 {
@@ -178,73 +170,68 @@
             font-weight: 400;
             font-size: var(--fs-logo);
             color: var(--verde-esmeralda);
-            letter-spacing: 0.06em;
+            letter-spacing: 0.05em;
             line-height: 1;
-            margin-bottom: 6px;
+            margin-bottom: 4px;
             text-transform: uppercase;
         }
 
         .sub-marca {
             display: inline-block;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 500;
-            letter-spacing: 0.38em;
+            letter-spacing: 0.35em;
             text-transform: uppercase;
             color: var(--marrom-elegante);
-            padding-top: 6px;
+            padding-top: 4px;
             border-top: 1px solid var(--borda-media);
-            margin-bottom: 18px;
+            margin-bottom: 14px;
         }
 
-        /* Contatos simplistas e elegantes ao lado da moça de branco */
         .contatos-consultora-topo {
-            background: rgba(255, 255, 255, 0.88);
+            background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(6px);
             border: 1px solid var(--borda-media);
-            border-radius: 14px;
-            padding: 12px 18px;
-            margin-bottom: 18px;
-            box-shadow: 0 4px 16px rgba(74, 49, 35, 0.08);
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+            box-shadow: 0 3px 12px rgba(74, 49, 35, 0.1);
             width: 100%;
-            max-width: 290px;
+            max-width: 270px;
         }
 
         .contatos-consultora-topo .titulo-contato {
             font-family: var(--fonte-display);
             font-style: italic;
             font-weight: 700;
-            font-size: 1.05rem;
+            font-size: 0.98rem;
             color: var(--marrom-elegante);
-            margin-bottom: 6px;
+            margin-bottom: 4px;
         }
 
         .contatos-consultora-topo a {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
-            font-size: 0.84rem;
+            gap: 6px;
+            font-size: 0.8rem;
             color: var(--verde-esmeralda);
             text-decoration: none;
-            padding: 4px 0;
-            font-weight: 500;
-            transition: color 0.25s ease;
+            padding: 3px 0;
+            font-weight: 600;
+            transition: color 0.2s ease;
         }
-
-        .contatos-consultora-topo a:hover {
-            color: var(--dourado-suave);
-        }
+        .contatos-consultora-topo a:hover { color: var(--dourado-suave); }
 
         .hero-headline {
             font-family: var(--fonte-display);
             font-style: italic;
             font-weight: 600;
-            font-size: clamp(1.15rem, 2.3vw, 1.45rem);
-            color: #2b211b;
-            line-height: 1.35;
+            font-size: var(--fs-headline);
+            color: #211915;
+            line-height: 1.3;
         }
 
-        /* Lado Direito: Imagem 2.jpg (Moça elegante puxando os cabelos) na borda direita marrom */
         .hero-lado-direito {
             position: relative;
             overflow: hidden;
@@ -261,15 +248,15 @@
         }
 
         /* ============================================================
-           CAIXA FRASE ORNAMENTAL & IMAGEM 3.JPG GRANDE
+           FRASE & IMAGEM PRINCIPAL (3.JPG)
            ============================================================ */
         .caixa-frase {
             position: relative;
-            margin: 0 auto 38px;
-            padding: 42px 32px;
+            margin: 0 auto 28px;
+            padding: 32px 24px;
             text-align: center;
-            background: linear-gradient(180deg, #ffffff 0%, #f9fcfb 100%);
-            border-radius: 18px;
+            background: linear-gradient(180deg, #ffffff 0%, #f7fbf9 100%);
+            border-radius: 16px;
             border: 1px solid var(--borda-media);
             box-shadow: var(--sombra-elegante);
         }
@@ -278,134 +265,115 @@
             font-family: var(--fonte-display);
             font-style: italic;
             font-weight: 600;
-            font-size: clamp(1.22rem, 2.8vw, 1.52rem);
+            font-size: clamp(1.15rem, 2.5vw, 1.42rem);
             color: var(--verde-esmeralda);
-            line-height: 1.55;
-            max-width: 660px;
+            line-height: 1.5;
+            max-width: 620px;
             margin: 0 auto;
         }
-
-        .caixa-frase .destaque {
-            color: var(--dourado-suave);
-            font-weight: 700;
-        }
+        .caixa-frase .destaque { color: var(--dourado-suave); font-weight: 700; }
 
         .secao-imagem-principal {
-            margin: 0 auto 48px;
-            border-radius: 18px;
+            margin: 0 auto 36px;
+            border-radius: 16px;
             overflow: hidden;
             border: 1px solid var(--borda-media);
             box-shadow: var(--sombra-forte);
             background: #fff;
         }
-
         .secao-imagem-principal img {
             width: 100%;
-            max-height: 560px;
+            max-height: 500px;
             object-fit: cover;
             display: block;
         }
 
-        /* ============================================================
-           TÍTULOS E DIVISÓRIAS
-           ============================================================ */
+        /* TÍTULOS E ESPAÇAMENTOS COMPACTOS E ELEGANTES */
         h2 {
             font-family: var(--fonte-titulos);
             font-weight: 600;
             color: var(--verde-esmeralda);
             font-size: var(--fs-titulo);
-            letter-spacing: 0.16em;
+            letter-spacing: 0.14em;
             text-transform: uppercase;
-            margin: 48px 0 24px;
-            padding-bottom: 12px;
+            margin: 36px 0 18px;
             text-align: center;
             position: relative;
         }
-
         h2::after {
             content: "◆";
             display: block;
-            font-size: 0.65rem;
+            font-size: 0.55rem;
             color: var(--dourado-suave);
-            margin-top: 6px;
+            margin-top: 4px;
         }
 
         h3 {
             font-family: var(--fonte-titulos);
             font-weight: 600;
-            font-size: var(--fs-subtitulo);
+            font-size: 1.05rem;
             color: var(--verde-esmeralda);
-            margin-bottom: 10px;
+            margin-bottom: 8px;
+        }
+
+        .subtitulo-secao {
+            text-align: center;
+            font-family: var(--fonte-display);
+            font-style: italic;
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--verde-suave);
+            margin-bottom: 20px;
         }
 
         .divisor-elegante {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 14px;
-            margin: 42px auto;
-            max-width: 380px;
+            gap: 12px;
+            margin: 32px auto;
+            max-width: 320px;
             color: var(--verde-suave);
         }
-        .divisor-elegante span {
-            flex: 1;
-            height: 1px;
-            background: var(--borda-media);
-        }
+        .divisor-elegante span { flex: 1; height: 1px; background: var(--borda-media); }
 
-        /* ============================================================
-           BENEFÍCIOS
-           ============================================================ */
-        .subtitulo-secao {
-            text-align: center;
-            font-family: var(--fonte-display);
-            font-style: italic;
-            font-weight: 600;
-            font-size: 1.3rem;
-            color: var(--verde-suave);
-            margin-bottom: 26px;
-        }
-
+        /* BENEFÍCIOS */
         .beneficio {
             background: #ffffff;
-            border: 1px solid rgba(13, 92, 82, 0.16);
-            border-radius: 50px;
-            padding: 20px 36px;
-            margin-bottom: 14px;
+            border: 1px solid rgba(13, 92, 82, 0.18);
+            border-radius: 40px;
+            padding: 16px 28px;
+            margin-bottom: 12px;
             text-align: center;
             box-shadow: var(--sombra-elegante);
         }
-
         .beneficio p {
             font-family: var(--fonte-display);
             font-style: italic;
             font-weight: 700;
-            font-size: 1.2rem;
+            font-size: 1.12rem;
             color: var(--azul-elegante);
             margin: 0;
         }
 
         /* ============================================================
-           PARA QUEM É (COM FOTO FOCADA DA MOÇA PREOCUPADA - 4.JPG)
+           PARA QUEM É (FOTO DA MOÇA PREOCUPADA - 4.JPG)
            ============================================================ */
         .layout-para-quem {
             display: grid;
-            grid-template-columns: 320px 1fr;
-            gap: 28px;
+            grid-template-columns: 290px 1fr;
+            gap: 22px;
             align-items: center;
-            margin-top: 20px;
+            margin-top: 16px;
         }
-
         .foto-preocupada-moldura {
-            border-radius: 18px;
+            border-radius: 16px;
             overflow: hidden;
             border: 1px solid var(--borda-media);
             box-shadow: var(--sombra-forte);
             background: #fff;
-            height: 420px;
+            height: 380px;
         }
-
-        /* Enquadramento focado na expressão preocupada mexendo no cabelo */
         .foto-preocupada-moldura img {
             width: 100%;
             height: 100%;
@@ -413,128 +381,102 @@
             object-position: center 20%;
             display: block;
         }
-
         .lista-cards-ideal {
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 12px;
         }
-
         .card-ideal {
             background: #ffffff;
-            padding: 18px 24px;
-            border-radius: 14px;
+            padding: 15px 20px;
+            border-radius: 12px;
             border: 1px solid var(--borda-suave);
             box-shadow: var(--sombra-elegante);
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 14px;
         }
-
-        .card-ideal .emoji-ideal {
-            font-size: 1.4rem;
-            flex-shrink: 0;
-        }
-
-        .card-ideal p {
-            font-family: var(--fonte-display);
-            font-weight: 600;
-            font-size: 1.15rem;
-            margin: 0;
-        }
+        .card-ideal .emoji-ideal { font-size: 1.3rem; flex-shrink: 0; }
+        .card-ideal p { font-family: var(--fonte-display); font-weight: 600; font-size: 1.08rem; margin: 0; }
 
         /* ============================================================
-           DIFERENCIAIS EXCLUSIVOS (COM BACKGROUND OPACIDADO 5.JPG)
+           SEÇÕES COM BACKGROUND OPACIDADO (12.JPG, 5.JPG, 10.JPG) — OPACIDADE EQUILIBRADA (VISÍVEL E ELEGANTE)
            ============================================================ */
         .secao-com-bg {
             position: relative;
-            border-radius: 20px;
-            padding: 36px 28px;
-            margin: 30px 0;
+            border-radius: 18px;
+            padding: 32px 24px;
+            margin: 26px 0;
             overflow: hidden;
             border: 1px solid var(--borda-media);
             background-color: #ffffff;
             box-shadow: var(--sombra-elegante);
         }
-
         .secao-com-bg::before {
             content: "";
             position: absolute;
             inset: 0;
             background-size: cover;
             background-position: center;
-            opacity: 0.14; /* Opacidade elegante e suave */
+            opacity: 0.28; /* Opacidade equilibrada: bem visível sem atrapalhar o texto */
             z-index: 0;
             pointer-events: none;
         }
 
-        .bg-diferenciais::before {
-            background-image: url('5.jpg'); /* Produto em cima da folha */
-        }
+        .bg-consuelo-estatisticas::before { background-image: url('12.jpg'); } /* 12.jpg - Estatísticas / Consuelo */
+        .bg-diferenciais::before { background-image: url('5.jpg'); }         /* 5.jpg - Produto na folha */
+        .bg-etapas::before { background-image: url('10.jpg'); }              /* 10.jpg - Três produtos juntos */
 
-        .bg-etapas::before {
-            background-image: url('10.jpg'); /* Três produtos juntos */
-        }
-
-        .secao-com-bg > * {
-            position: relative;
-            z-index: 1;
-        }
+        .secao-com-bg > * { position: relative; z-index: 1; }
 
         .card-diferencial {
-            background: rgba(255, 255, 255, 0.88);
+            background: rgba(255, 255, 255, 0.94);
             backdrop-filter: blur(4px);
-            padding: 22px 26px;
-            border-radius: 14px;
-            margin-bottom: 14px;
+            padding: 18px 22px;
+            border-radius: 12px;
+            margin-bottom: 12px;
             border: 1px solid var(--borda-suave);
         }
-
         .titulo-diferencial {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             font-family: var(--fonte-display);
             font-weight: 700;
-            font-size: 1.24rem;
+            font-size: 1.18rem;
             color: var(--verde-esmeralda);
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
 
         /* ============================================================
-           RODA GIGANTE AUTOMÁTICA — ANTES E DEPOIS (6.JPG, 7.JPG, 8.JPG, 9.JPG)
+           RODA GIGANTE AUTOMÁTICA (6.JPG, 7.JPG, 8.JPG, 9.JPG)
            ============================================================ */
         .secao-roda-gigante {
-            margin: 50px 0;
+            margin: 40px 0;
             text-align: center;
-            padding: 20px 0;
+            padding: 10px 0;
         }
-
         .roda-gigante-container {
             position: relative;
-            width: 380px;
-            height: 380px;
-            margin: 40px auto;
+            width: 340px;
+            height: 340px;
+            margin: 30px auto;
             display: flex;
             align-items: center;
             justify-content: center;
         }
-
-        /* Aro circular dourado conector */
         .roda-aro {
             position: absolute;
-            width: 280px;
-            height: 280px;
+            width: 250px;
+            height: 250px;
             border-radius: 50%;
             border: 1.5px dashed var(--dourado-suave);
             animation: girarRoda 24s linear infinite;
         }
-
-        /* Setas circulares entre as fotos */
         .seta-circular {
             position: absolute;
-            width: 30px;
-            height: 30px;
+            width: 26px;
+            height: 26px;
             background: #ffffff;
             border: 1px solid var(--dourado-suave);
             border-radius: 50%;
@@ -542,388 +484,279 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.75rem;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            font-size: 0.68rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
         }
-        .seta-1 { top: -15px; left: 50%; transform: translateX(-50%); }
-        .seta-2 { right: -15px; top: 50%; transform: translateY(-50%) rotate(90deg); }
-        .seta-3 { bottom: -15px; left: 50%; transform: translateX(-50%) rotate(180deg); }
-        .seta-4 { left: -15px; top: 50%; transform: translateY(-50%) rotate(-90deg); }
+        .seta-1 { top: -13px; left: 50%; transform: translateX(-50%); }
+        .seta-2 { right: -13px; top: 50%; transform: translateY(-50%) rotate(90deg); }
+        .seta-3 { bottom: -13px; left: 50%; transform: translateX(-50%) rotate(180deg); }
+        .seta-4 { left: -13px; top: 50%; transform: translateY(-50%) rotate(-90deg); }
 
-        /* Cards das 4 fotos na Roda Gigante */
         .cabine-foto {
             position: absolute;
-            width: 122px;
-            height: 146px;
-            border-radius: 16px;
+            width: 110px;
+            height: 132px;
+            border-radius: 14px;
             overflow: hidden;
             border: 2px solid var(--verde-suave);
             background: #fff;
-            box-shadow: 0 8px 24px rgba(13, 92, 82, 0.22);
-            /* Contra-rotação para as fotos ficarem sempre em pé enquanto a roda gira */
+            box-shadow: 0 6px 20px rgba(13, 92, 82, 0.2);
             animation: manterEmPe 24s linear infinite;
         }
-
-        .cabine-foto img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
+        .cabine-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .cabine-tag {
             position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: rgba(13, 92, 82, 0.88);
+            bottom: 0; left: 0; right: 0;
+            background: rgba(13, 92, 82, 0.9);
             color: #fff;
-            font-size: 0.65rem;
-            letter-spacing: 0.1em;
+            font-size: 0.6rem;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
-            padding: 4px;
+            padding: 3px;
             text-align: center;
         }
+        .pos-1 { top: -50px; left: 50%; margin-left: -55px; }
+        .pos-2 { top: 50%; right: -50px; margin-top: -66px; }
+        .pos-3 { bottom: -50px; left: 50%; margin-left: -55px; }
+        .pos-4 { top: 50%; left: -50px; margin-top: -66px; }
 
-        /* Posições nos 4 pontos cardeais da roda (do mais calvo ao cabeludo) */
-        .pos-1 { top: -55px; left: 50%; margin-left: -61px; }      /* 6.jpg - Início */
-        .pos-2 { top: 50%; right: -55px; margin-top: -73px; }      /* 7.jpg - Evolução 1 */
-        .pos-3 { bottom: -55px; left: 50%; margin-left: -61px; }   /* 8.jpg - Evolução 2 */
-        .pos-4 { top: 50%; left: -55px; margin-top: -73px; }       /* 9.jpg - Resultado Cabeludo */
+        @keyframes girarRoda { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes manterEmPe { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
 
-        @keyframes girarRoda {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        @keyframes manterEmPe {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(-360deg); }
-        }
-
-        /* ============================================================
-           CARDS GERAIS, PREÇO E FAQ
-           ============================================================ */
+        /* CARDS GERAIS E BOTÕES */
         .card {
-            background: rgba(255, 255, 255, 0.92);
-            padding: 24px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
             border-radius: 14px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             border: 1px solid var(--borda-suave);
             box-shadow: var(--sombra-elegante);
         }
-
         .card h4 {
             font-family: var(--fonte-display);
             font-style: italic;
             font-weight: 700;
-            font-size: 1.25rem;
+            font-size: 1.18rem;
             color: var(--verde-esmeralda);
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
-
         .citacao {
             font-family: var(--fonte-display);
             font-style: italic;
-            font-size: 1.18rem;
+            font-size: 1.1rem;
             color: var(--verde-esmeralda);
-            padding-left: 16px;
+            padding-left: 14px;
             border-left: 2px solid var(--verde-suave);
         }
-
         .card-destaque {
             border: 2px solid var(--verde-suave);
             text-align: center;
-            padding: 32px;
+            padding: 28px;
         }
-
         .preco {
             font-family: var(--fonte-display);
             font-style: italic;
             font-weight: 700;
-            font-size: 2.5rem;
+            font-size: 2.3rem;
             color: var(--verde-esmeralda);
-            margin: 10px 0 4px;
+            margin: 8px 0 4px;
         }
 
         .btn {
             display: inline-block;
             width: 100%;
-            max-width: 440px;
+            max-width: 400px;
             background: linear-gradient(135deg, var(--verde-esmeralda) 0%, var(--verde-suave) 100%);
             color: #ffffff;
-            padding: 16px 32px;
+            padding: 15px 28px;
             font-weight: 600;
-            font-size: 0.9rem;
-            letter-spacing: 0.16em;
+            font-size: 0.88rem;
+            letter-spacing: 0.14em;
             text-transform: uppercase;
             border-radius: 50px;
             text-decoration: none;
             text-align: center;
             box-shadow: var(--sombra-forte);
-            margin: 18px auto;
-            transition: transform 0.25s ease;
+            margin: 16px auto;
+            transition: transform 0.2s ease;
         }
-
-        .btn:hover {
-            transform: translateY(-2px);
-        }
+        .btn:hover { transform: translateY(-2px); }
 
         /* ============================================================
-           RODAPÉ COM PRODUTO NA BABOSA (11.JPG) ELEGANTE
+           RODAPÉ E SEÇÃO 14.JPG (SACOLA E PRODUTOS)
            ============================================================ */
-        footer {
-            margin-top: 50px;
-            padding: 36px 28px;
-            background: linear-gradient(180deg, #ffffff 0%, #f4f8f6 100%);
-            border-radius: 18px;
-            border: 1px solid var(--borda-media);
-            box-shadow: var(--sombra-elegante);
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 1fr 220px;
-            gap: 28px;
-            align-items: center;
-            text-align: left;
-        }
-
-        .footer-info p {
-            font-size: var(--fs-pequeno);
-            color: var(--texto-suave);
-            margin-bottom: 8px;
-        }
-
-        .footer-info a {
-            color: var(--verde-esmeralda);
-            font-weight: 600;
-            text-decoration: none;
-        }
-
-        .footer-babosa-img {
+        .secao-depoimento-foto {
+            margin: 36px auto 20px;
             border-radius: 16px;
             overflow: hidden;
             border: 1px solid var(--borda-media);
-            box-shadow: var(--sombra-elegante);
+            box-shadow: var(--sombra-forte);
+            background: #fff;
+            max-width: 600px;
         }
-
-        .footer-babosa-img img {
+        .secao-depoimento-foto img {
             width: 100%;
-            height: 200px;
+            max-height: 400px;
             object-fit: cover;
             display: block;
         }
 
+        footer {
+            margin-top: 40px;
+            padding: 32px 24px;
+            background: linear-gradient(180deg, #ffffff 0%, #f4f8f6 100%);
+            border-radius: 16px;
+            border: 1px solid var(--borda-media);
+            box-shadow: var(--sombra-elegante);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr 200px;
+            gap: 24px;
+            align-items: center;
+            text-align: left;
+        }
+        .footer-info p { font-size: var(--fs-pequeno); color: var(--texto-suave); margin-bottom: 6px; }
+        .footer-info a { color: var(--verde-esmeralda); font-weight: 600; text-decoration: none; }
+        .footer-babosa-img {
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--borda-media);
+            box-shadow: var(--sombra-elegante);
+        }
+        .footer-babosa-img img { width: 100%; height: 180px; object-fit: cover; display: block; }
         .disclaimer {
-            margin-top: 22px;
-            padding-top: 16px;
+            margin-top: 18px;
+            padding-top: 14px;
             border-top: 1px solid var(--borda-suave);
-            font-size: 0.78rem;
+            font-size: 0.75rem;
             color: var(--texto-suave);
             text-align: center;
         }
 
         /* ============================================================
-           POP-UP FLUTUANTE DA CONSULTORA (1.JPG) — APARECE EMBAIXO, SOME AO SUBIR
+           POP-UP FLUTUANTE DA CONSULTORA (1.JPG) — SOBE E SOME CORretamente
            ============================================================ */
         .popup-consuelo {
             position: fixed;
-            bottom: 56px;
-            right: 56px;
-            width: 245px;
+            bottom: 48px;
+            right: 48px;
+            width: 235px;
             background: #ffffff;
-            border-radius: 20px;
+            border-radius: 18px;
             border: 1px solid var(--borda-media);
-            box-shadow: 0 15px 40px rgba(4, 24, 20, 0.28);
-            padding: 12px;
+            box-shadow: 0 12px 35px rgba(3, 20, 16, 0.25);
+            padding: 10px;
             z-index: 9500;
             transform: translateY(140%);
             opacity: 0;
             pointer-events: none;
-            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
         }
-
         .popup-consuelo.visivel {
             transform: translateY(0);
             opacity: 1;
             pointer-events: auto;
         }
-
         .fechar-popup {
             position: absolute;
-            top: 8px;
-            right: 8px;
-            width: 24px;
-            height: 24px;
+            top: 6px; right: 6px;
+            width: 22px; height: 22px;
             border-radius: 50%;
-            background: rgba(255,255,255,0.92);
+            background: rgba(255,255,255,0.95);
             border: 1px solid var(--borda-suave);
             color: var(--verde-esmeralda);
             cursor: pointer;
-            font-size: 0.72rem;
+            font-size: 0.68rem;
             z-index: 3;
         }
-
         .foto-consuelo {
             width: 100%;
             aspect-ratio: 3 / 4;
-            border-radius: 14px;
+            border-radius: 12px;
             overflow: hidden;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
-
         .foto-consuelo img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: top center;
-            display: block;
+            width: 100%; height: 100%;
+            object-fit: cover; object-position: top center; display: block;
         }
-
-        .info-consuelo {
-            text-align: center;
-        }
-
-        .nome-consuelo {
-            font-family: var(--fonte-display);
-            font-style: italic;
-            font-weight: 700;
-            font-size: 1.25rem;
-            color: var(--verde-esmeralda);
-        }
-
-        .funcao-consuelo {
-            font-size: 0.68rem;
-            text-transform: uppercase;
-            letter-spacing: 0.14em;
-            color: var(--verde-suave);
-            margin-bottom: 8px;
-        }
-
+        .info-consuelo { text-align: center; }
+        .nome-consuelo { font-family: var(--fonte-display); font-style: italic; font-weight: 700; font-size: 1.18rem; color: var(--verde-esmeralda); }
+        .funcao-consuelo { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--verde-suave); margin-bottom: 6px; }
         .link-whats-popup {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 0.8rem;
-            color: var(--azul-elegante);
-            text-decoration: none;
-            font-weight: 500;
-            margin-bottom: 8px;
+            display: inline-flex; align-items: center; gap: 6px;
+            font-size: 0.78rem; color: var(--azul-elegante); text-decoration: none; font-weight: 600; margin-bottom: 6px;
         }
-
         .btn-consuelo {
-            display: block;
-            width: 100%;
-            padding: 9px;
+            display: block; width: 100%; padding: 8px;
             background: linear-gradient(135deg, var(--verde-esmeralda), var(--verde-suave));
-            color: #fff;
-            border-radius: 50px;
-            text-decoration: none;
-            font-size: 0.72rem;
-            font-weight: 600;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
+            color: #fff; border-radius: 50px; text-decoration: none;
+            font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
         }
 
         /* ============================================================
-           RESPONSIVIDADE — TABLET E CELULAR
+           VERSÃO MOBILE REELABORADA (ELEGANTE E FLUIDA)
            ============================================================ */
         @media (max-width: 900px) {
             .hero-editorial {
                 grid-template-columns: 1fr;
-                background: linear-gradient(180deg, #ffffff 0%, #f5efe9 48%, #785a46 100%);
+                background: linear-gradient(180deg, #ffffff 0%, #f4eee9 45%, #785a46 100%);
             }
-            .hero-lado-esquerdo, .hero-lado-direito {
-                height: 290px;
-            }
-            .hero-lado-esquerdo img, .hero-lado-direito img {
-                mask-image: none;
-                -webkit-mask-image: none;
-            }
-            .hero-headline {
-                color: #1f1916;
-            }
-            .layout-para-quem {
-                grid-template-columns: 1fr;
-            }
-            .foto-preocupada-moldura {
-                height: 340px;
-                max-width: 420px;
-                margin: 0 auto;
-            }
-            .footer-grid {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-            .footer-babosa-img {
-                max-width: 280px;
-                margin: 0 auto;
-            }
+            .hero-lado-esquerdo, .hero-lado-direito { height: 250px; }
+            .hero-lado-esquerdo img, .hero-lado-direito img { mask-image: none; -webkit-mask-image: none; }
+            .hero-headline { color: #1a1512; }
+            
+            .layout-para-quem { grid-template-columns: 1fr; }
+            .foto-preocupada-moldura { height: 300px; max-width: 380px; margin: 0 auto; }
+            
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            .footer-babosa-img { max-width: 240px; margin: 0 auto; }
         }
 
         @media (max-width: 600px) {
-            /* Molduras mais delicadas no celular para manter legibilidade total */
-            .moldura-fixa-topo, .moldura-fixa-base { height: 22px; }
-            .moldura-fixa-esquerda, .moldura-fixa-direita { width: 18px; }
+            .moldura-fixa-topo, .moldura-fixa-base { height: 18px; }
+            .moldura-fixa-esquerda, .moldura-fixa-direita { width: 14px; }
 
             .palco-conteudo {
-                margin: 22px 18px;
-                padding: 20px 14px;
+                margin: 18px 12px;
+                padding: 14px 10px;
             }
 
-            .roda-gigante-container {
-                width: 280px;
-                height: 280px;
-            }
-            .roda-aro {
-                width: 200px;
-                height: 200px;
-            }
-            .cabine-foto {
-                width: 90px;
-                height: 108px;
-            }
-            .pos-1 { top: -40px; margin-left: -45px; }
-            .pos-2 { right: -40px; margin-top: -54px; }
-            .pos-3 { bottom: -40px; margin-left: -45px; }
-            .pos-4 { left: -40px; margin-top: -54px; }
+            .roda-gigante-container { width: 260px; height: 260px; }
+            .roda-aro { width: 180px; height: 180px; }
+            .cabine-foto { width: 85px; height: 102px; }
+            .pos-1 { top: -38px; margin-left: -42.5px; }
+            .pos-2 { right: -38px; margin-top: -51px; }
+            .pos-3 { bottom: -38px; margin-left: -42.5px; }
+            .pos-4 { left: -38px; margin-top: -51px; }
 
-            .popup-consuelo {
-                right: 24px;
-                bottom: 28px;
-                width: 195px;
-                padding: 10px;
-            }
+            .popup-consuelo { right: 16px; bottom: 20px; width: 185px; padding: 8px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- MOLDURAS BOTÂNICAS PERMANENTES NAS 4 MARGENS -->
+    <!-- MOLDURAS BOTÂNICAS PERMANENTES -->
     <div class="moldura-fixa-topo" aria-hidden="true"></div>
     <div class="moldura-fixa-base" aria-hidden="true"></div>
     <div class="moldura-fixa-esquerda" aria-hidden="true"></div>
     <div class="moldura-fixa-direita" aria-hidden="true"></div>
 
-    <!-- CONTEÚDO CENTRAL PROTEGIDO DENTRO DO QUADRO -->
+    <!-- PALCO CENTRAL -->
     <main class="palco-conteudo">
 
-        <!-- CABEÇALHO COM MOÇA DE BRANCO (1.JPG), DEGRADÊ MARROM E MOÇA CABELOS (2.JPG) -->
+        <!-- CABEÇALHO -->
         <header>
             <div class="hero-editorial">
-                <!-- Lado Esquerdo: Mulher de branco -->
                 <div class="hero-lado-esquerdo">
                     <img src="1.jpg" alt="Consultora D'oovera Up">
                 </div>
-
-                <!-- Centro: Marca + Contatos diretos para WhatsApp -->
                 <div class="hero-centro">
                     <span class="selo-topo">Tratamento Capilar de Alta Performance</span>
                     <h1>D'oovera</h1>
                     <span class="sub-marca">Cosméticos</span>
 
-                    <!-- Contatos simplistas e elegantes ao lado da moça de branco -->
                     <div class="contatos-consultora-topo">
                         <p class="titulo-contato">Atendimento Exclusivo</p>
                         <a href="https://wa.me/5561998682802" target="_blank" rel="noopener">
@@ -936,8 +769,6 @@
 
                     <h2 class="hero-headline">Recupere sua autoestima e renasça com o tratamento capilar mais avançado do mercado.</h2>
                 </div>
-
-                <!-- Lado Direito: Mulher elegante puxando os cabelos em transição marrom -->
                 <div class="hero-lado-direito">
                     <img src="2.jpg" alt="Cabelos saudáveis e elegantes D'oovera Up">
                 </div>
@@ -951,7 +782,7 @@
             </p>
         </section>
 
-        <!-- IMAGEM PRINCIPAL GRANDE (3.JPG) -->
+        <!-- IMAGEM PRINCIPAL (3.JPG) -->
         <section class="secao-imagem-principal">
             <img src="3.jpg" alt="Apresentação linha D'oovera Up">
         </section>
@@ -970,7 +801,7 @@
         <div class="divisor-elegante"><span></span><i class="fa-solid fa-leaf"></i><span></span></div>
 
         <!-- CANSADO DE SOLUÇÕES -->
-        <section style="text-align: center; max-width: 780px; margin: 0 auto;">
+        <section style="text-align: center; max-width: 760px; margin: 0 auto;">
             <h2>Cansado(a) de soluções que não funcionam?</h2>
             <p>Se você já testou múltiplos tratamentos sem alcançar resultados reais, o entrave pode estar na composição do produto escolhido. A grande maioria das opções do mercado utiliza hormônios sintéticos ou betabloqueadores que desencadeiam efeitos colaterais sem sustentabilidade a longo prazo.</p>
             <p>Com a D'oovera Up, você experimenta um ritual 100% natural, sem hormônios, certificado e com eficácia comprovada por registros científicos.</p>
@@ -978,7 +809,7 @@
 
         <div class="divisor-elegante"><span></span><i class="fa-solid fa-leaf"></i><span></span></div>
 
-        <!-- PARA QUEM É (COM FOTO FOCADA DA MOÇA PREOCUPADA MEXENDO NO CABELO - 4.JPG) -->
+        <!-- PARA QUEM É (FOTO DA MOÇA PREOCUPADA - 4.JPG) -->
         <section>
             <h2>Para quem é</h2>
             <p class="subtitulo-secao">A D'oovera Up é ideal para você que:</p>
@@ -1013,8 +844,8 @@
             </div>
         </section>
 
-        <!-- DIFERENCIAIS EXCLUSIVOS (BACKGROUND OPACIDADO DO PRODUTO NA FOLHA - 5.JPG) -->
-        <section class="secao-com-bg bg-diferenciais">
+        <!-- DIFERENCIAIS EXCLUSIVOS (BG COM 12.JPG - ESTATÍSTICAS / CONSUELO) -->
+        <section class="secao-com-bg bg-consuelo-estatisticas">
             <h2>Diferenciais exclusivos</h2>
             <p class="subtitulo-secao">Por que a experiência D'oovera Up é única?</p>
 
@@ -1032,7 +863,10 @@
                 <div class="titulo-diferencial"><span>💧</span><span>Fórmula Pura e Isenta</span></div>
                 <p>Zero hormônios e zero betabloqueadores. Máxima eficácia aliada ao mais alto padrão de segurança biomédica.</p>
             </article>
+        </section>
 
+        <!-- DIFERENCIAIS EXCLUSIVOS PARTE 2 (BG COM 5.JPG - PRODUTO NA FOLHA) -->
+        <section class="secao-com-bg bg-diferenciais">
             <article class="card-diferencial">
                 <div class="titulo-diferencial"><span>🌍</span><span>Compromisso com a Sustentabilidade</span></div>
                 <p>Práticas sustentáveis e rastreáveis em todas as etapas da cadeia de produção.</p>
@@ -1044,38 +878,30 @@
             </article>
         </section>
 
-        <!-- RODA GIGANTE AUTOMÁTICA — ANTES E DEPOIS (6.JPG, 7.JPG, 8.JPG, 9.JPG) -->
+        <!-- RODA GIGANTE AUTOMÁTICA — ANTES E DEPOIS (6, 7, 8, 9.JPG) -->
         <section class="secao-roda-gigante" id="secao-processo">
             <p class="subtitulo-secao" style="margin-bottom: 4px;">Confere o processo</p>
             <h2>Antes e Depois</h2>
 
             <div class="roda-gigante-container" aria-label="Evolução contínua do tratamento">
                 <div class="roda-aro">
-                    <!-- Setas circulares indicando fluxo contínuo -->
                     <span class="seta-circular seta-1"><i class="fa-solid fa-arrow-right"></i></span>
                     <span class="seta-circular seta-2"><i class="fa-solid fa-arrow-right"></i></span>
                     <span class="seta-circular seta-3"><i class="fa-solid fa-arrow-right"></i></span>
                     <span class="seta-circular seta-4"><i class="fa-solid fa-arrow-right"></i></span>
 
-                    <!-- 6.jpg: Mais calvo (Início) -->
                     <div class="cabine-foto pos-1">
                         <img src="6.jpg" alt="Fase 1 - Início">
                         <span class="cabine-tag">Fase 01</span>
                     </div>
-
-                    <!-- 7.jpg: Evolução inicial -->
                     <div class="cabine-foto pos-2">
                         <img src="7.jpg" alt="Fase 2 - Estímulo">
                         <span class="cabine-tag">Fase 02</span>
                     </div>
-
-                    <!-- 8.jpg: Preenchimento -->
                     <div class="cabine-foto pos-3">
                         <img src="8.jpg" alt="Fase 3 - Crescimento">
                         <span class="cabine-tag">Fase 03</span>
                     </div>
-
-                    <!-- 9.jpg: Cabeludo (Resultado completo) -->
                     <div class="cabine-foto pos-4">
                         <img src="9.jpg" alt="Fase 4 - Resultado">
                         <span class="cabine-tag">Resultado</span>
@@ -1084,7 +910,7 @@
             </div>
         </section>
 
-        <!-- ETAPAS DO TRATAMENTO (BACKGROUND OPACIDADO DOS 3 PRODUTOS JUNTOS - 10.JPG) -->
+        <!-- ETAPAS DO TRATAMENTO (BG COM 10.JPG - TRÊS PRODUTOS) -->
         <section class="secao-com-bg bg-etapas">
             <h2>Etapas do tratamento</h2>
             <article class="card">
@@ -1110,17 +936,14 @@
                 <h4>Ana, 34 anos · Assinante há 2 meses</h4>
                 <p class="citacao">"Em apenas dois meses de uso contínuo, notei o nascimento visível de novos fios nas regiões que mais me incomodavam. Resgatei minha confiança ao me olhar no espelho."</p>
             </article>
-
             <article class="card">
                 <h4>João, 42 anos · Assinante há 3 meses</h4>
                 <p class="citacao">"Sempre enfrentei queda capilar intensa sem encontrar um tratamento eficaz. Com a D'oovera Up, percebi a mudança logo nas primeiras semanas. A queda cessou e os fios ganharam força."</p>
             </article>
-
             <article class="card">
                 <h4>Camila, 29 anos · Assinante há 2 meses</h4>
                 <p class="citacao">"Sentia uma insegurança enorme devido à rarefação no topo da cabeça. Após adotar a linha D'oovera Up, vivenciei uma recuperação impressionante do volume capilar."</p>
             </article>
-
             <article class="card">
                 <h4>Felipe, 37 anos · Assinante há 3 meses</h4>
                 <p class="citacao">"Confesso que estava cético, mas os resultados comprovaram a eficiência do produto. Em 3 meses, novas áreas antes falhadas voltaram a ter cobertura de fios."</p>
@@ -1135,7 +958,7 @@
                 <p style="color: var(--verde-suave); font-weight: 500;">Kit Essencial: Shampoo, Condicionador e Tônico Reconstrução</p>
                 <p class="preco">5x de R$ 99,40</p>
                 <p><small>ou R$ 497,00 à vista</small></p>
-                <ul style="list-style: none; margin: 18px 0;">
+                <ul style="list-style: none; margin: 16px 0;">
                     <li>✓ 1 Kit de tratamento completo (3 produtos)</li>
                     <li>✓ Guia exclusivo de aplicação e cuidados</li>
                     <li>✓ Escova massageadora capilar de alta precisão</li>
@@ -1144,6 +967,11 @@
                 <a href="https://wa.me/5561998682802" target="_blank" rel="noopener" class="btn">Iniciar tratamento →</a>
                 <p><small>15 dias de garantia de satisfação · Primeira entrega em até 45 dias.</small></p>
             </article>
+        </section>
+
+        <!-- IMAGEM DE DEPOIMENTO / SACOLA (14.JPG) QUASE NO RODAPÉ -->
+        <section class="secao-depoimento-foto">
+            <img src="14.jpg" alt="Kit e sacola D'oovera Up - Veja o que falam sobre nossos produtos">
         </section>
 
         <!-- DÚVIDAS FREQUENTES (FAQ) -->
@@ -1183,10 +1011,9 @@
                     <p>Instagram: @dooveraupcosmetics</p>
                     <p>E-mail: <a href="mailto:contato@dooveraup.com.br">contato@dooveraup.com.br</a></p>
                     <p>Suporte Exclusivo via WhatsApp: <a href="https://wa.me/5561998682802" target="_blank" rel="noopener">(61) 99868-2802</a></p>
-                    <p style="margin-top: 12px;">Copyright 2026 D'oovera Up Cosméticos. Todos os direitos reservados.</p>
+                    <p style="margin-top: 10px;">Copyright 2026 D'oovera Up Cosméticos. Todos os direitos reservados.</p>
                 </div>
 
-                <!-- Imagem do produto na babosa (11.jpg) -->
                 <div class="footer-babosa-img">
                     <img src="11.jpg" alt="Extrato natural de babosa D'oovera Up">
                 </div>
@@ -1197,7 +1024,7 @@
 
     </main>
 
-    <!-- POP-UP DA CONSULTORA (1.JPG) — SURGE AO DESCER ATÉ O FINAL, SOME AO SUBIR -->
+    <!-- POP-UP DA CONSULTORA (1.JPG) -->
     <aside class="popup-consuelo" id="popupConsuelo" role="dialog" aria-label="Atendimento Consultora">
         <button class="fechar-popup" id="fecharConsuelo" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
         <div class="foto-consuelo">
@@ -1227,13 +1054,11 @@
                 var alturaTotal = document.documentElement.scrollHeight - window.innerHeight;
                 var progresso = alturaTotal > 0 ? (scrollAtual / alturaTotal) : 0;
 
-                // Aparece quando desce até a parte final da página (acima de 72%)
                 if (progresso >= 0.72) {
                     if (!fechadoManualmente) {
                         popup.classList.add('visivel');
                     }
                 } else {
-                    // Desaparece automaticamente ao subir de volta
                     popup.classList.remove('visivel');
                     fechadoManualmente = false;
                 }
